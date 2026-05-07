@@ -1,6 +1,6 @@
 # 文档加载与预处理系统 - 实现计划
 
-## [ ] Task 1: 项目初始化与依赖配置
+## [x] Task 1: 项目初始化与依赖配置
 - **Priority**: P0
 - **Depends On**: None
 - **Description**: 
@@ -159,7 +159,7 @@
   - `programmatic` TR-10.4: 引擎切换配置测试通过
 - **Notes**: LlamaIndex 需要额外安装依赖包
 
-## [ ] Task 11: 系统集成与启动配置
+## [x] Task 11: 系统集成与启动配置
 - **Priority**: P1
 - **Depends On**: 所有 P0 任务, Task 10
 - **Description**: 
