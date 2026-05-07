@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any, Optional, Tuple
-from langchain.schema import Document
+from langchain_core.documents import Document
 from langchain_community.vectorstores import PGVector
 from src.config.settings import settings
 

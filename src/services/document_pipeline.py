@@ -1,8 +1,8 @@
 import asyncio
 from typing import List, Dict, Any, Optional
-from langchain.schema import Document
-from langchain.callbacks.base import BaseCallbackHandler
-from langchain.callbacks.manager import AsyncCallbackManager
+from langchain_core.documents import Document
+from langchain_core.callbacks import BaseCallbackHandler
+from langchain_core.callbacks.manager import AsyncCallbackManager
 from src.strategies.document_parser import DocumentParserSelector
 from src.strategies.text_splitter import TextSplitterSelector
 from src.services.embedding_service import EmbeddingService

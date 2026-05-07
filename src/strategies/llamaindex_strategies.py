@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
-from langchain.schema import Document as LangChainDocument
+from langchain_core.documents import Document as LangChainDocument
 from src.strategies.document_parser import DocumentParserStrategy
 from src.strategies.text_splitter import TextSplitterStrategy
 from src.strategies.vector_store import VectorStoreStrategy

@@ -98,3 +98,5 @@ class TaskQueue:
     async def _handle_task_error(self, task_id: Optional[int], error_message: str):
         if task_id:
             await self._update_task_status(task_id, TaskStatus.FAILED, progress=0, message=error_message)
+
+task_queue = TaskQueue()

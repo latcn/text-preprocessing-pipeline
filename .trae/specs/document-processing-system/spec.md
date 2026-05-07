@@ -12,7 +12,6 @@
 - 实现向量存储与检索，基于 PostgreSQL + pgvector
 - 提供完整的 REST API 接口，包括自然语言查询功能
 - 支持异步任务处理和状态追踪
-- 支持 LlamaIndex 作为备选底层引擎
 
 ## Non-Goals (Out of Scope)
 - 不实现前端界面
@@ -40,12 +39,12 @@
 - **NFR-2**: 扩展性 - 策略模式设计，便于添加新的解析/分割/存储策略
 - **NFR-3**: 可靠性 - 任务状态持久化，支持失败重试；远程服务调用支持故障转移和自动恢复
 - **NFR-4**: 兼容性 - 兼容 LangChain 生态，便于升级和扩展
-- **NFR-5**: 可配置性 - 嵌入模型和底层引擎可通过配置切换；支持大模型多地址配置和自动负载均衡
+- **NFR-5**: 可配置性 - 嵌入模型可通过配置切换；支持大模型多地址配置和自动负载均衡
 
 ## Constraints
 - **Technical**: Python 3.10+, FastAPI, PostgreSQL 14+ with pgvector extension
 - **Business**: 需要部署 PostgreSQL 数据库并启用 pgvector 扩展；需要可访问的远程大模型服务端点
-- **Dependencies**: LangChain 相关包、httpx（用于远程服务调用）、可选 LlamaIndex 包
+- **Dependencies**: LangChain 相关包、httpx（用于远程服务调用）
 - **Network**: 需要网络连接到远程大模型服务
 
 ## Assumptions
@@ -101,15 +100,7 @@
 - **Then**: 返回与查询相关的文本片段，支持分页（skip/limit），并按相似度排序
 - **Verification**: `programmatic`
 
-### AC-8: 引擎可配置功能
-- **Given**: 配置文件中指定底层引擎（langchain 或 llamaindex）
-- **When**: 启动应用
-- **Then**: 系统使用配置的引擎进行文档处理和向量存储
-- **Verification**: `programmatic`
-- **Notes**: 默认使用 LangChain
-
 ## Open Questions
 - [x] 支持其他嵌入模型（BAAI/bge-m3、BAAI/bge-large-zh-v1.5、OpenAI text-embedding-3-small等）- 已确认
 - [ ] 是否需要实现增量索引更新功能？
-- [x] 支持 LlamaIndex 作为备选方案 - 已确认
 - [x] 支持自然语言查询（分页）- 已确认
