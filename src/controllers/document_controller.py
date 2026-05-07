@@ -6,11 +6,9 @@ import hashlib
 from src.persistence.database import get_db
 from src.models.database_models import Document
 from src.schemas.api_schemas import DocumentResponse, UploadResponse
-from src.tasks.task_queue import TaskQueue, TaskType
+from src.tasks.task_queue import task_queue, TaskType
 
 router = APIRouter(prefix="/documents", tags=["documents"])
-
-task_queue = TaskQueue()
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)

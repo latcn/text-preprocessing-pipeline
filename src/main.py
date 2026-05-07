@@ -7,6 +7,7 @@ from src.controllers.document_controller import router as document_router
 from src.controllers.task_controller import router as task_router
 from src.controllers.config_controller import router as config_router
 from src.controllers.search_controller import router as search_router
+from src.exceptions.handlers import register_exception_handlers
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -30,6 +31,8 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
+
+register_exception_handlers(app)
 
 app.include_router(document_router)
 app.include_router(task_router)

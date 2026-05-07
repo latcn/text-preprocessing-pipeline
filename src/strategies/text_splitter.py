@@ -23,7 +23,7 @@ class RecursiveSplitterStrategy(TextSplitterStrategy):
         return strategy_type.lower() == "recursive"
     
     def split(self, documents: List[Document]) -> List[Document]:
-        from langchain.text_splitter import RecursiveCharacterTextSplitter
+        from langchain_text_splitters import RecursiveCharacterTextSplitter
         splitter = RecursiveCharacterTextSplitter(
             chunk_size=self._chunk_size,
             chunk_overlap=self._chunk_overlap,
@@ -41,7 +41,7 @@ class MarkdownSplitterStrategy(TextSplitterStrategy):
         return strategy_type.lower() == "markdown"
     
     def split(self, documents: List[Document]) -> List[Document]:
-        from langchain.text_splitter import MarkdownHeaderTextSplitter
+        from langchain_text_splitters import MarkdownHeaderTextSplitter
         headers_to_split_on = [
             ("#", "Header 1"),
             ("##", "Header 2"),
@@ -55,7 +55,7 @@ class MarkdownSplitterStrategy(TextSplitterStrategy):
             split_docs.extend(markdown_splitter.split_text(doc.page_content))
         
         if self._chunk_size > 0:
-            from langchain.text_splitter import RecursiveCharacterTextSplitter
+            from langchain_text_splitters import RecursiveCharacterTextSplitter
             final_splitter = RecursiveCharacterTextSplitter(
                 chunk_size=self._chunk_size,
                 chunk_overlap=self._chunk_overlap
@@ -74,7 +74,7 @@ class SemanticSplitterStrategy(TextSplitterStrategy):
         return strategy_type.lower() == "semantic"
     
     def split(self, documents: List[Document]) -> List[Document]:
-        from langchain.text_splitter import SentenceTransformersTokenTextSplitter
+        from langchain_text_splitters import SentenceTransformersTokenTextSplitter
         splitter = SentenceTransformersTokenTextSplitter(
             chunk_size=self._chunk_size,
             chunk_overlap=self._chunk_overlap
@@ -91,7 +91,7 @@ class TokenSplitterStrategy(TextSplitterStrategy):
         return strategy_type.lower() == "token"
     
     def split(self, documents: List[Document]) -> List[Document]:
-        from langchain.text_splitter import TokenTextSplitter
+        from langchain_text_splitters import TokenTextSplitter
         splitter = TokenTextSplitter(
             chunk_size=self._chunk_size,
             chunk_overlap=self._chunk_overlap
